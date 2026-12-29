@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "postsetup": "npm test",
     "setup": "prisma generate && node -e \"require('node:fs').appendFileSync('prisma/dev.db', '')\" && prisma migrate deploy && node prisma/seed.ts",
     "dev": "next dev",
     "build": "next build",

@@ -4,7 +4,7 @@
 
 - Use Next.js, TypeScript, Prisma and SQLite. Prisma is new to me.
 - Keep the business date in one place and test business rules separately from the UI and database.
-- Review each step before committing. I will propose how to pick the ten orders first.
+- Review each step before committing. For Part 1 steps 3–7 I requested separate tested commits without intermediate stops.
 - Holds do not change deadlines. Held orders can be late or at risk. Delivered orders are neither.
 - Calculate deadlines from the service target alone. Keep neededBy separate.
 - Reset stageSince to the simulated business date when releasing a hold.
@@ -33,6 +33,12 @@
 - Review choice for step 5: history uses server local clock time with the simulated date. Sort by change ID to preserve sequence across midnight. Stale versions return HTTP 409.
 - Customer status shows the original expected date, including for overdue or delivered orders. No revised date is inferred. Operations is for trusted local use because there is no login.
 
+## Part 2
+
+- An AI assistant suggested the ranking rule. I reviewed it and adopted it for Today’s 10.
+- Consider every undelivered order. Use the earlier of the service deadline and neededBy for ranking only. First take dates from today through two working days ahead, then past dates, then remaining dates. Within each group use ascending dates, later stages first on ties, then ascending reference. Take at most ten.
+- Implementation choices for review: use heldFrom for a held order's stage tie-break. Use calendar dates as supplied, including weekend customer requests. If the dates coincide, cite the service deadline. Held orders call for resolving or chasing the hold.
+
 ## Unfinished
 
-- Part 2 awaits my approach. Complete the submission README and demo later.
+- Add my personal README sections and record the demo.

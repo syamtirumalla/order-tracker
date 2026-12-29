@@ -3,7 +3,17 @@
 * { box-sizing: border-box }
 body { margin:0; color:#162f40; background:#f3f6f7; font:16px/1.5 system-ui,sans-serif }
 header { background:#102f43; color:white; padding:18px 5%; font-size:21px; font-weight:750 }
-header a { float:right; color:#cef3ed; font-size:15px; padding:5px }
+header,nav { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+header a { color:#cef3ed; font-size:15px; padding:5px }
+.priorities { margin:0; padding:0; list-style:none }
+.priorities li { display:grid; align-items:center; grid-template-columns:32px 1fr 120px 1.65fr 1.5fr; gap:14px; padding:16px 22px }
+.priorities li + li { border-top:1px solid #e0e7eb }
+.rank { background:#e5f2ef; color:#08695f; border-radius:50%; text-align:center; line-height:32px; font-weight:700 }
+.empty { padding:20px; margin:0 }
+@media(max-width:900px){
+  .priorities li { grid-template-columns:32px 1fr auto; gap:8px; padding:14px; font-size:14px }
+  .priorities li > :nth-child(n+4) { grid-column:2/-1 }
+}
 main { width:min(1100px,92%); margin:42px auto }
 h1 { letter-spacing:-.04em; margin:0; font-size:clamp(28px,4vw,38px) }
 p { margin:6px 0 18px }
