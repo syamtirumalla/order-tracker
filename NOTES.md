@@ -29,3 +29,4 @@
 
 - Copied both inputs from Downloads into SYAM. The seed keeps existing references untouched on repeat setup (review choice).
 - Build and test both parts, verify setup, write the README and record the demo.
+- Review choice for step 5: history uses server local clock time with the simulated date. Sort by change ID to preserve sequence across midnight. Stale versions return HTTP 409.
