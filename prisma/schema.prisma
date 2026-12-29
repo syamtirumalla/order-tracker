@@ -6,3 +6,46 @@ datasource db {
   provider = "sqlite"
   url      = "file:./dev.db"
 }
+
+enum Stage {
+  RECEIVED
+  DOCS_CHECKED
+  SUBMITTED
+  ISSUED
+  DELIVERED
+  ON_HOLD
+}
+
+enum Service {
+  POLICE_CERT
+  APOSTILLE
+  FINGERPRINT
+}
+
+model Order {
+  reference    String   @id
+  customerName String
+  email        String
+  service      Service
+  receivedOn   String
+  stage        Stage
+  stageSince   String
+  neededBy     String?
+  heldFrom     Stage?
+  holdReason   String?
+  version      Int      @default(0)
+  history      Change[]
+}
+
+model Change {
+  id        Int    @id @default(autoincrement())
+  reference String
+  order     Order  @relation(fields: [reference], references: [reference])
+  actor     String
+  changedAt String
+  fromStage Stage
+  toStage   Stage
+  reason    String?
+
+  @@index([reference, id])
+}

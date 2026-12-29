@@ -27,5 +27,5 @@
 
 ## Unfinished
 
-- Use the SYAM copies of task.md and orders.json for implementation once visible.
+- Copied both inputs from Downloads into SYAM. The seed keeps existing references untouched on repeat setup (review choice).
 - Build and test both parts, verify setup, write the README and record the demo.
