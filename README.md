@@ -1,6 +1,6 @@
 # PaperTrail
 
-A local order tracker built with Next.js, TypeScript, Prisma and SQLite. The sample contains 12 invented orders, 11 of them open.
+An order tracker built with Next.js, TypeScript, Prisma and SQLite. The sample contains 12 invented orders, 11 of them open.
 
 ## Run and test
 
@@ -16,7 +16,25 @@ Setup generates Prisma Client, creates the SQLite file if missing, runs migratio
 
 Open [Operations](http://localhost:3000/), [Today’s 10](http://localhost:3000/today) or [Customer status](http://localhost:3000/status). If Next.js chooses a different port, use the address it prints. Try customer reference `PT-1003` with `mei.tanaka@example.com`.
 
-Run `npm test` to repeat the tests, `npm run typecheck` to check TypeScript and `npm run build` for a production build. Keep this demo private. Operations and move requests have no login.
+Run `npm test` to repeat the tests, `npm run typecheck` to check TypeScript and `npm run build` for a production build. Local development (`npm run dev`) skips authentication. Use the production server for hosting.
+
+## Host the demo on Render Free
+
+Connect the repository to a new [Render Web Service](https://render.com/docs/web-services). Select the Node runtime and Free instance. Use the repository root and these settings.
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm ci --include=dev && npm run setup && npm run build` |
+| Start command | `npm start -- --hostname 0.0.0.0 --port $PORT` |
+| Health check path | `/status` |
+| Environment variable `NODE_VERSION` | `24.16.0` |
+| Environment variable `OPS_PASSWORD` | Set a strong, unique password in the Render dashboard. Keep it out of Git and share it privately with reviewers. |
+
+Use the HTTPS URL. Share `/status` with customers. Both that page and `/api/status` are public. The lookup still requires a matching reference and email.
+
+In production, [the proxy](proxy.ts) protects `/`, `/today` and `/api/move` with HTTP Basic Auth. Enter username `ops` and the value of `OPS_PASSWORD` in the browser prompt. Missing or incorrect credentials trigger a 401 challenge. An unset or blank password disables operations with HTTP 503 while customer lookup stays available. This is a shared demo login. Staff still type their names for history.
+
+**Data resets on Render Free.** The build seeds SQLite with the 12 sample orders. [Render discards local filesystem changes](https://render.com/docs/free) on restart, redeploy or idle spin-down (after 15 minutes without inbound traffic). The next instance starts from the built sample database. Changes to stages, holds and history disappear. Use invented data only.
 
 ## Rules and data decisions
 
@@ -52,11 +70,13 @@ The concrete setup issue was why a migration worked in the project folder but fa
 
 I asked the assistant to inspect the sample, explain unclear rules, implement the app, write tests and draft the README. I chose how holds affect deadlines, how to handle duplicate-looking records and missing hold reasons, and what customers should see. I reviewed the proposed ranking rule and asked for verification on a fresh clone.
 
-The assistant ran the checks. On a fresh Windows clone, all 28 tests passed, along with TypeScript checking and the production build. The assistant also checked the HTTP responses for customer privacy, conflicting moves and the ranked list. After it marked PT-1010 delivered in the test copy, PT-1004 entered the ten.
+The assistant ran the checks. It verified customer privacy, conflicting moves and the ranked list over HTTP. After it marked PT-1010 delivered in the test copy, PT-1004 entered the ten.
+
+After adding Basic Auth, the assistant ran all 31 tests and the production build in a clean Windows copy. It checked all five routes over HTTP in production with and without a configured password and in local development. A live Render deployment remains unverified.
 
 ## Unfinished work and next checks
 
-The submission video and a manual browser walkthrough remain on the checklist. Next I’d compare the ranking with the sample, try moving the same order from two tabs and check the layout on a phone. Before any public deployment, the operations page and move endpoint would need access controls.
+The submission video and a manual browser walkthrough remain on the checklist. Next I’d compare the ranking with the sample, try moving the same order from two tabs and check the layout on a phone. After deployment, check the sign-in prompt and public customer lookup in separate private windows. Durable storage and individual staff accounts are outside this demo.
 
 ## Time spent
 

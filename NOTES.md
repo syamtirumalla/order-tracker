@@ -31,13 +31,18 @@
 
 - Copied both inputs from Downloads into SYAM. The seed keeps existing references untouched on repeat setup (review choice).
 - Review choice for step 5: history uses server local clock time with the simulated date. Sort by change ID to preserve sequence across midnight. Stale versions return HTTP 409.
-- Customer status shows the original expected date, including for overdue or delivered orders. No revised date is inferred. Operations is for trusted local use because there is no login.
+- Customer status shows the original expected date, including for overdue or delivered orders. No revised date is inferred.
 
 ## Part 2
 
 - An AI assistant suggested the ranking rule. I reviewed it and adopted it for Today’s 10.
 - Consider every undelivered order. Use the earlier of the service deadline and neededBy for ranking only. First take dates from today through two working days ahead, then past dates, then remaining dates. Within each group use ascending dates, later stages first on ties, then ascending reference. Take at most ten.
 - Implementation choices for review: use heldFrom for a held order's stage tie-break. Use calendar dates as supplied, including weekend customer requests. If the dates coincide, cite the service deadline. Held orders call for resolving or chasing the hold.
+
+## Render demo
+
+- Production uses the shared Basic Auth username `ops` and the server-side `OPS_PASSWORD`. Missing or blank configuration returns 503 for operations. Customer lookup stays public and local development skips authentication.
+- The build seeds SQLite. Render Free discards runtime edits on spin-down, restart or redeploy.
 
 ## Unfinished
 
