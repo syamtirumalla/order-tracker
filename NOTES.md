@@ -1,0 +1,26 @@
+# PaperTrail notes
+
+## Decisions
+
+- Use Next.js, TypeScript, Prisma and SQLite. Prisma is new to me.
+- Keep the business date in one place and test business rules separately from the UI and database.
+- Review each step before committing. I will propose how to pick the ten orders first.
+- Holds do not change deadlines. Held orders can be late or at risk. Delivered orders are neither.
+- Calculate deadlines from the service target alone. Keep neededBy separate.
+- Reset stageSince to the simulated business date when releasing a hold.
+- Trim email and reference input and match both case-insensitively.
+- Show customers the expected date and a generic hold explanation. Keep internal reasons private.
+- Record only changes made in the app. Use the simulated date (2027-01-11) with the real clock time for history.
+
+- Trim and lowercase emails on import and lookup. Keep PT-1007 and PT-1008 as distinct orders.
+- Preserve PT-1009's null hold reason. Show "Reason not recorded" internally and require reasons for new holds.
+
+## Setup
+
+- Next.js appended generated instructions to AGENTS.md on first run. Restored the working rules and disabled those additions in next.config.ts.
+- TypeScript, Prisma validation, a SQLite SELECT 1 query and the production build passed. The development server started but its HTTP check timed out. The production server returned HTTP 200 with the PaperTrail heading.
+
+## Unfinished
+
+- Use the SYAM copies of task.md and orders.json for implementation once visible.
+- Build and test both parts, verify setup, write the README and record the demo.
