@@ -1,9 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { flow } from "../../lib/stages.ts";
+import { labels } from "../../lib/operations.ts";
 
 export default function Status() {
-  const [result, setResult] = useState<{ status: string; expected: string }>();
+  const [result, setResult] = useState<{
+    status: string; expected: string; step: number | null; paused: boolean;
+  }>();
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   return <>
@@ -37,8 +41,25 @@ export default function Status() {
           <button disabled={busy}>{busy ? "Checking…" : "Check status"}</button>
         </form>
         {error && <p role="alert">{error}</p>}
-        {result && <div role="status"><strong>{result.status}</strong>
-          <p>Original expected date · {result.expected}</p></div>}
+        <div role="status" aria-atomic="true">
+          {result && <>
+            {result.paused && <p className="badge risk">On hold</p>}
+            <strong>{result.status}</strong>
+            <ol className={result.paused ? "progress paused" : "progress"} aria-label="Order progress">
+              {flow.map((stage, i) => {
+                const current = i + 1 === result.step;
+                const done = i + 1 < (result.step ?? 0);
+                return <li key={stage} aria-current={current ? "step" : undefined}
+                  className={done ? "done" : ""}>
+                  <span aria-hidden="true">{done ? "✓" : i + 1}</span>
+                  {labels[stage]}
+                  {current && <small>{result.paused ? "Paused here" : "Current stage"}</small>}
+                </li>;
+              })}
+            </ol>
+            <p>Original expected date · {result.expected}</p>
+          </>}
+        </div>
       </section>
     </main>
   </>;

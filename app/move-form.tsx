@@ -1,8 +1,20 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useState, type ReactNode } from "react";
+import { useRouter } from "next/navigation";
 import { nextStage, type Stage } from "../lib/stages.ts";
 import { labels } from "../lib/operations.ts";
+
+// Keep feedback outside the list because a move can remove a filtered row.
+const Saved = createContext<(message: string) => void>(() => {});
+
+export function MoveFeedback({ children }: { children: ReactNode }) {
+  const [notice, setNotice] = useState("");
+  return <Saved.Provider value={setNotice}>
+    <div className="notice" role="status">{notice}</div>
+    {children}
+  </Saved.Provider>;
+}
 
 export default function MoveForm({ reference, version, stage }: {
   reference: string; version: number; stage: Stage;
@@ -11,9 +23,14 @@ export default function MoveForm({ reference, version, stage }: {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const next = nextStage(stage);
+  const notify = useContext(Saved);
+  const router = useRouter();
   return <form onSubmit={async event => {
     event.preventDefault();
+    if (action === "advance" && next === "DELIVERED" &&
+        !window.confirm(`Mark ${reference} as delivered? This is the final stage and cannot be undone.`)) return;
     const fields = new FormData(event.currentTarget);
+    notify("");
     setBusy(true);
     setMessage("");
     try {
@@ -22,7 +39,11 @@ export default function MoveForm({ reference, version, stage }: {
         body: JSON.stringify({ reference, version, action, actor: fields.get("actor"),
           reason: fields.get("reason") ?? undefined }),
       });
-      if (response.ok) return window.location.reload();
+      if (response.ok) {
+        notify(`${reference} saved successfully.`);
+        router.refresh();
+        return;
+      }
       setMessage(response.status === 409 ? "This order changed. Refresh before trying again."
         : "Could not save. Check the name, action and hold reason.");
     } catch {

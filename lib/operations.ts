@@ -7,12 +7,28 @@ export const labels: Record<Stage, string> = {
   ISSUED: "Issued", DELIVERED: "Delivered", ON_HOLD: "On hold",
 };
 
-export function listOrders<T extends Order>(orders: T[], stage = "", risk = "") {
+export function listOrders<T extends Order>(orders: T[]) {
   return orders.map(order => {
     const due = dueDate(order.receivedOn, order.service);
     const status = deadlineStatus(due, order.stage);
     return { ...order, due, status };
-  }).filter(o => (!stage || o.stage === stage) && (!risk || o.status === risk));
+  });
+}
+
+type Row = ReturnType<typeof listOrders>[number];
+
+export function filterOrders<T extends Row>(all: T[], stage = "", risk = "", search = "") {
+  const query = search.trim().toUpperCase();
+  return all.filter(o => (!stage || o.stage === stage) &&
+    (!risk || o.status === risk) && o.reference.toUpperCase().includes(query));
+}
+
+export function orderCounts(all: Row[]) {
+  return {
+    late: all.filter(o => o.status === "late").length,
+    risk: all.filter(o => o.status === "at risk").length,
+    held: all.filter(o => o.stage === "ON_HOLD").length,
+  };
 }
 
 export function displayDate(date: string) {

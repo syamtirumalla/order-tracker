@@ -1,6 +1,7 @@
 import type { PrismaClient } from "@prisma/client";
 import { dueDate } from "./deadlines.ts";
 import { displayDate } from "./operations.ts";
+import { flow } from "./stages.ts";
 
 const messages = {
   RECEIVED: "We received your order.",
@@ -15,10 +16,14 @@ export async function customerStatus(db: PrismaClient, reference: unknown, email
   if (typeof reference !== "string" || typeof email !== "string") return null;
   const order = await db.order.findFirst({
     where: { reference: reference.trim().toUpperCase(), email: email.trim().toLowerCase() },
-    select: { stage: true, service: true, receivedOn: true },
+    select: { stage: true, heldFrom: true, service: true, receivedOn: true },
   });
   if (!order) return null;
+  const paused = order.stage === "ON_HOLD";
+  const current = paused ? order.heldFrom : order.stage;
   return {
+    step: current && current !== "ON_HOLD" ? flow.indexOf(current) + 1 : null,
+    paused,
     status: messages[order.stage],
     expected: displayDate(dueDate(order.receivedOn, order.service)),
   };

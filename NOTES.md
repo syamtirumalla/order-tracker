@@ -44,6 +44,11 @@
 - Production uses the shared Basic Auth username `ops` and the server-side `OPS_PASSWORD`. Missing or blank configuration returns 503 for operations. Customer lookup stays public and local development skips authentication.
 - The build seeds SQLite. Render Free discards runtime edits on spin-down, restart or redeploy.
 
+## UI polish
+
+- The count shortcuts show totals across all orders and start a new filter. Reference search matches partial references regardless of case and combines with both filters.
+- Customer progress uses the step number and a pause flag. On hold, the tracker pauses at the stage the order left. Names, requested dates and hold reasons stay on the operations side.
+
 ## Unfinished
 
 - The README uses the recorded prompts and Git timestamps. Total hands-on time and a personal point of confusion were not recorded. The manual walkthrough and demo video remain on the checklist.
