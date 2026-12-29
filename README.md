@@ -28,24 +28,36 @@ Run `npm test` to repeat the tests, `npm run typecheck` to check TypeScript and 
 - The customer lookup returns a plain-language status and the original expected date. Holds have a generic message. A wrong reference and a wrong email produce the same error.
 - On Today’s 10, a held order uses its previous stage for ties. References sort ascending. A weekend customer request keeps its calendar date. Equal dates are shown as the service deadline.
 
-## AI use
+## Part 2 — Today’s 10
 
-An AI assistant helped inspect the sample, implement the application, write tests and draft documentation. I reviewed and adopted the AI-suggested ranking rule for Today’s 10. I also chose how to handle the duplicate-looking orders, email formatting and missing hold reason.
+An AI assistant suggested this rule. I reviewed it and adopted it.
 
-The assistant ran the automated checks. Its initial setup script assumed Prisma would create the SQLite file. Testing a clean Windows clone exposed the failure. The revised script opens the file in append mode before migrating, preserving existing data.
+For each undelivered order, the [ranking function](lib/today.ts) takes the earlier of the service deadline and the customer’s requested date. If there’s no request, it uses the service deadline. It puts dates from today through the next two working days first, then missed dates, then everything else. Each group starts with the earliest date. Ties favour the later stage, then the lower reference. The page shows up to ten orders with a reason and a suggested action.
 
-## Unfinished work and next checks
+This gives the team a chance to prevent a missed commitment while there’s still time. For example, PT-1011 needs attention by 14 January even though its service deadline is 22 January. A later stage can also mean fewer steps remain.
 
-The personal sections below and the submission video remain to be completed. Next, review the ranked list against the sample, try conflicting edits in two browser tabs and check the layout on a small screen.
-
-## My Part 2 explanation (up to 200 words)
-
-<!-- Explain the selection and why, a case where it would pick badly and a question for the operations lead. -->
+The risk is that ten new urgent orders every morning could keep an overdue order off the list indefinitely. I’d ask the operations lead, “How overdue can an order get before you’d always make room for it today?”
 
 ## What I learned about Prisma
 
-<!-- Include how you learned it. -->
+Prisma was new to me. I asked the AI assistant to explain it in small steps using this project. The [schema](prisma/schema.prisma) describes the orders and their history. A migration creates the tables in SQLite. The [import script](lib/import-orders.ts) uses Prisma Client to add missing orders without overwriting existing edits.
+
+The [move handler](lib/move.ts) shows how two safeguards work together. The version check stops two people from advancing the same version of an order. The transaction rolls back the move if saving its history fails.
 
 ## What confused me
 
+The concrete setup issue was why a migration worked in the project folder but failed on a fresh Windows clone. The AI assistant’s first script assumed Prisma would create the SQLite file. The existing database hid that assumption. Opening the file in append mode before migrating fixed the clean install and preserved existing data. I didn’t record a separate point of personal confusion.
+
+## AI use and verification
+
+I asked the assistant to inspect the sample, explain unclear rules, implement the app, write tests and draft the README. I chose how holds affect deadlines, how to handle duplicate-looking records and missing hold reasons, and what customers should see. I reviewed the proposed ranking rule and asked for verification on a fresh clone.
+
+The assistant ran the checks. On a fresh Windows clone, all 28 tests passed, along with TypeScript checking and the production build. The assistant also checked the HTTP responses for customer privacy, conflicting moves and the ranked list. After it marked PT-1010 delivered in the test copy, PT-1004 entered the ten.
+
+## Unfinished work and next checks
+
+The submission video and a manual browser walkthrough remain on the checklist. Next I’d compare the ranking with the sample, try moving the same order from two tabs and check the layout on a phone. Before any public deployment, the operations page and move endpoint would need access controls.
+
 ## Time spent
+
+The first setup commit and the Part 2 commit were about 21 minutes apart on 29 December 2026. That interval excludes earlier planning and later verification. I don’t have a recorded total for hands-on time.

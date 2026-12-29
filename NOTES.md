@@ -41,4 +41,4 @@
 
 ## Unfinished
 
-- Add my personal README sections and record the demo.
+- The README uses the recorded prompts and Git timestamps. Total hands-on time and a personal point of confusion were not recorded. The manual walkthrough and demo video remain on the checklist.
