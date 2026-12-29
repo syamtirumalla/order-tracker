@@ -20,6 +20,11 @@
 - Next.js appended generated instructions to AGENTS.md on first run. Restored the working rules and disabled those additions in next.config.ts.
 - TypeScript, Prisma validation, a SQLite SELECT 1 query and the production build passed. The development server started but its HTTP check timed out. The production server returned HTTP 200 with the PaperTrail heading.
 
+## Step 2
+
+- Added working-day, due-date and deadline status functions. All nine example-based tests passed in Los Angeles and Kolkata timezones using Node 24. Type checking and the production build passed.
+- Neither input file was visible in SYAM. The tests use the agreed rules and examples, without loading orders.json.
+
 ## Unfinished
 
 - Use the SYAM copies of task.md and orders.json for implementation once visible.
