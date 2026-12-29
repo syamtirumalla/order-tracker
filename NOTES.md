@@ -17,6 +17,8 @@
 
 ## Setup
 
+- My first setup script assumed Prisma would create the missing SQLite file. A clean Windows clone failed at migrate deploy. Setup now opens the file in append mode first, preserving any existing data.
+
 - Next.js appended generated instructions to AGENTS.md on first run. Restored the working rules and disabled those additions in next.config.ts.
 - TypeScript, Prisma validation, a SQLite SELECT 1 query and the production build passed. The development server started but its HTTP check timed out. The production server returned HTTP 200 with the PaperTrail heading.
 
