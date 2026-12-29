@@ -25,8 +25,12 @@
 - Added working-day, due-date and deadline status functions. All nine example-based tests passed in Los Angeles and Kolkata timezones using Node 24. Type checking and the production build passed.
 - Neither input file was visible in SYAM. The tests use the agreed rules and examples, without loading orders.json.
 
-## Unfinished
+## Part 1 choices for review
 
 - Copied both inputs from Downloads into SYAM. The seed keeps existing references untouched on repeat setup (review choice).
-- Build and test both parts, verify setup, write the README and record the demo.
 - Review choice for step 5: history uses server local clock time with the simulated date. Sort by change ID to preserve sequence across midnight. Stale versions return HTTP 409.
+- Customer status shows the original expected date, including for overdue or delivered orders. No revised date is inferred. Operations is for trusted local use because there is no login.
+
+## Unfinished
+
+- Part 2 awaits my approach. Complete the submission README and demo later.

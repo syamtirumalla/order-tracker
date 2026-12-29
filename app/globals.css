@@ -1,3 +1,5 @@
+.lookup { max-width:510px }
+.lookup form { display:grid; grid-template-columns:minmax(0,1fr) }
 * { box-sizing: border-box }
 body { margin:0; color:#162f40; background:#f3f6f7; font:16px/1.5 system-ui,sans-serif }
 header { background:#102f43; color:white; padding:18px 5%; font-size:21px; font-weight:750 }

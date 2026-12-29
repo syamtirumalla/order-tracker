@@ -16,7 +16,7 @@ export default async function Home({ searchParams }: {
   });
   const rows = listOrders(orders, stage, risk);
   return <>
-    <header>PaperTrail</header>
+    <header>PaperTrail <a href="/status">Customer status</a></header>
     <main>
       <small>Operations · {displayDate(TODAY)}</small>
       <h1>Orders</h1>
