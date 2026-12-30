@@ -2,6 +2,13 @@
 
 An order tracker built with Next.js, TypeScript, Prisma and SQLite. The sample contains 12 invented orders, 11 of them open.
 
+## Live demo
+
+- [Customer status](https://order-tracker-z6po.onrender.com/status) (`/status`) is public. Try `PT-1003` with `mei.tanaka@example.com`.
+- [Operations](https://order-tracker-z6po.onrender.com) and [Today’s 10](https://order-tracker-z6po.onrender.com/today) require the username `ops` and the password shared in my submission.
+
+The demo runs on Render’s free plan. The first load can take a minute or two, and the data resets to the sample orders after a restart.
+
 ## Run and test
 
 Use Node.js 24 and npm. From the cloned project directory run
